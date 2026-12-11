@@ -26,8 +26,8 @@ export default [
 	...prefix("governance", [
 		index("routes/governance.tsx"),
 		route("add-contract", "routes/governanceAddContract.tsx"),
-		route("add-account", "routes/governanceAddAccount.tsx"),
 		route("add-wasm", "routes/governanceAddWasm.tsx"),
+		route("add-account", "routes/governanceAddAccount.tsx"),
 		route("new-subregistry", "routes/governanceNewSubregistry.tsx"),
 	]),
 	route("api/governance/pin", "routes/apiGovernancePin.tsx"),
