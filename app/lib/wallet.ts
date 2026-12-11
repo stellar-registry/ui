@@ -112,8 +112,24 @@ export async function restoreAddress(
  */
 export async function fetchLiveAddress(network: Network): Promise<string> {
 	const kit = await loadKit(network)
-	const { address } = await kit.fetchAddress()
-	return address
+	try {
+		const { address } = await kit.fetchAddress()
+		return address
+	} catch (e) {
+		// The kit can restore a saved address without the wallet it came from
+		// (code -3, "Please set the wallet first"); only reconnecting fixes it.
+		if (typeof e === "object" && e !== null && "code" in e && e.code === -3) {
+			throw new WalletReconnectError()
+		}
+		throw e
+	}
+}
+
+export class WalletReconnectError extends Error {
+	constructor() {
+		super("Your wallet needs to be reconnected. Connect it again, then submit.")
+		this.name = "WalletReconnectError"
+	}
 }
 
 const listeners = new Set<(state: WalletState) => void>()

@@ -40,6 +40,7 @@ import {
 	restoreAddress,
 	shortAddress,
 	signTransaction,
+	WalletReconnectError,
 } from "~/lib/wallet"
 import { useRootData } from "~/root"
 
@@ -111,7 +112,7 @@ function useSubmitProposalMutation({
 	rpcUrl: string
 	stellarNetwork: ReturnType<typeof getNetwork>
 	address: string | undefined
-	setAddress: (address: string) => void
+	setAddress: (address: string | undefined) => void
 	values: Record<string, string>
 	setFieldErrors: (errors: Record<string, string>) => void
 }) {
@@ -128,7 +129,13 @@ function useSubmitProposalMutation({
 			setFieldErrors({})
 
 			if (!address) throw new Error("Connect a wallet first.")
-			const liveAddress = await fetchLiveAddress(stellarNetwork)
+			let liveAddress
+			try {
+				liveAddress = await fetchLiveAddress(stellarNetwork)
+			} catch (e) {
+				if (e instanceof WalletReconnectError) setAddress(undefined)
+				throw e
+			}
 			if (liveAddress !== address) {
 				setAddress(liveAddress)
 				throw new Error(
