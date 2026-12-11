@@ -287,7 +287,7 @@ export const GOVERNANCE_OPERATIONS: GovernanceOperation[] = [
 		title: "Add named account to root registry",
 		summary: "Give a G-address or smart account a name in the root registry.",
 		description:
-			"Give a G-address or smart account (C-address) a name in the root registry. The named account must consent: if it's your connected wallet, you'll sign a preauthorization first; otherwise it must preauthorize this name and owner itself before you submit.",
+			"Give a G-address or smart account (C-address) a name in the root registry. The named account must consent: if it's your connected wallet, you'll sign a preauthorization first; otherwise it must preauthorize this name and owner itself before you submit this form.",
 		registryFn: "register_account",
 		fields: [
 			{
