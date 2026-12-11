@@ -96,7 +96,7 @@ const buildProposal: BuildProposal = async (values, address, context) => {
 	if (!(await hasLivePreauth(accountName, accountAddress, owner))) {
 		if (accountAddress !== address) {
 			throw new Error(
-				`${accountAddress} must consent first: have it run \`stellar registry account preauthorize --account-name ${accountName} --account-address ${accountAddress} --owner ${owner} --network testnet\`, or connect it here instead.`,
+				`${accountAddress} hasn't preauthorized the name "${accountName}" with owner ${owner}. Connect that account here instead, or have it run this and then submit again: stellar registry account preauthorize --network testnet --source-account <its key> --account-name ${accountName} --account-address ${accountAddress} --owner ${owner}`,
 			)
 		}
 		await preauthorize(accountName, accountAddress, owner, context)
