@@ -40,8 +40,24 @@ import {
 	restoreAddress,
 	shortAddress,
 	signTransaction,
+	WalletReconnectError,
 } from "~/lib/wallet"
 import { useRootData } from "~/root"
+
+/** Wallet and SDK failures aren't always `Error`s (some are plain objects). */
+function errorMessage(error: unknown, fallback: string): string {
+	if (error instanceof Error) return error.message
+	if (typeof error === "string") return error
+	if (
+		typeof error === "object" &&
+		error !== null &&
+		"message" in error &&
+		typeof error.message === "string"
+	) {
+		return error.message
+	}
+	return fallback
+}
 
 /** Testnet's default proposal live period (issue #51: "2-day default"). */
 const VOTING_PERIOD_HOURS = MIN_VOTING_PERIOD_HOURS * 2
@@ -96,13 +112,14 @@ function useSubmitProposalMutation({
 	rpcUrl: string
 	stellarNetwork: ReturnType<typeof getNetwork>
 	address: string | undefined
-	setAddress: (address: string) => void
+	setAddress: (address: string | undefined) => void
 	values: Record<string, string>
 	setFieldErrors: (errors: Record<string, string>) => void
 }) {
 	const passphrase = stellarNetwork.passphrase
 
 	return useMutation({
+		onError: (error) => console.error(error),
 		mutationFn: async (): Promise<SubmitResult> => {
 			const errors = validateGovernanceFields(operation, values)
 			if (Object.keys(errors).length > 0) {
@@ -112,7 +129,13 @@ function useSubmitProposalMutation({
 			setFieldErrors({})
 
 			if (!address) throw new Error("Connect a wallet first.")
-			const liveAddress = await fetchLiveAddress(stellarNetwork)
+			let liveAddress
+			try {
+				liveAddress = await fetchLiveAddress(stellarNetwork)
+			} catch (e) {
+				if (e instanceof WalletReconnectError) setAddress(undefined)
+				throw e
+			}
 			if (liveAddress !== address) {
 				setAddress(liveAddress)
 				throw new Error(
@@ -325,9 +348,7 @@ function TestnetProposalForm({
 				/>
 				{submitMutation.isError && (
 					<p className={styles.error}>
-						{submitMutation.error instanceof Error
-							? submitMutation.error.message
-							: "Submission failed."}
+						{errorMessage(submitMutation.error, "Submission failed.")}
 					</p>
 				)}
 				{connectError && <p className={styles.error}>{connectError}</p>}
@@ -371,6 +392,7 @@ function useProposalStatusMutation({
 	passphrase: string
 }) {
 	return useMutation({
+		onError: (error) => console.error(error),
 		mutationFn: async (proposalId: string) => {
 			const id = Number(proposalId)
 			if (!Number.isInteger(id)) throw new Error("Enter a valid proposal id.")
@@ -400,6 +422,7 @@ function useTriggerProposalMutation({
 	const passphrase = stellarNetwork.passphrase
 
 	return useMutation({
+		onError: (error) => console.error(error),
 		mutationFn: async (proposalId: string) => {
 			const id = Number(proposalId)
 			if (!Number.isInteger(id)) throw new Error("Enter a valid proposal id.")
@@ -512,9 +535,7 @@ function ProposalFinalizePanel({
 			)}
 			{triggerMutation.isError && (
 				<p className={styles.error}>
-					{triggerMutation.error instanceof Error
-						? triggerMutation.error.message
-						: "Finalize failed."}
+					{errorMessage(triggerMutation.error, "Finalize failed.")}
 				</p>
 			)}
 		</div>
