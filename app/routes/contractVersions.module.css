@@ -1,0 +1,60 @@
+/* ── Version list ────────────────────────────────────── */
+
+.list {
+	border-top: 1px solid var(--color-border);
+}
+
+.row {
+	padding: 1rem 0;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.rowMain {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.75rem;
+	margin-bottom: 0.25rem;
+}
+
+.rowWasm,
+.rowUnpublished {
+	font-size: 1rem;
+	font-weight: 600;
+	font-family: monospace;
+}
+
+.rowUnpublished {
+	color: var(--color-muted-foreground);
+	font-weight: 400;
+}
+
+.rowKind {
+	font-size: 0.8125rem;
+	color: var(--color-muted-foreground);
+}
+
+.rowLatest {
+	font-size: 0.6875rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--color-primary-foreground);
+	background-color: var(--color-primary);
+	padding: 0.125rem 0.375rem;
+	border-radius: var(--radius-sm);
+}
+
+.rowHash,
+.rowEvent {
+	font-size: 0.8125rem;
+	color: var(--color-muted-foreground);
+	margin: 0;
+}
+
+.rowHash {
+	font-family: monospace;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
