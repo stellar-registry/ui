@@ -44,6 +44,22 @@ export default function ContractDetails() {
 					{`${fullWasmName}@v${contract.wasm_version}`}
 				</DetailField>
 			)}
+
+			<DetailField label="Deployed">
+				{new Date(contract.created_at).toLocaleString()}
+			</DetailField>
+
+			<DetailField label="Ledger">
+				{contract.ledger_sequence.toLocaleString()}
+			</DetailField>
+
+			<DetailField
+				label="Transaction"
+				href={`${stellarExpertUrl}/tx/${contract.transaction_hash}`}
+				external
+			>
+				{contract.transaction_hash}
+			</DetailField>
 		</DetailFields>
 	)
 }
