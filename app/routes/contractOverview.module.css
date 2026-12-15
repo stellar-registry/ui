@@ -65,6 +65,10 @@
 	font-size: 0.875rem;
 }
 
+.content {
+	min-width: 0;
+}
+
 /* ── Sidebar (right column) ─────────────────────────── */
 
 .sidebar {

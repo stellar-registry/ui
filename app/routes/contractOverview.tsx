@@ -68,39 +68,42 @@ export default function ContractOverview({ loaderData }: Route.ComponentProps) {
 		? getVerifiedSourceUrl(validation)
 		: undefined
 
+	const header = (
+		<header className={styles.header}>
+			<div className={styles.titleRow}>
+				<h1 className={styles.title}>
+					<IconContract />
+					{fullName}
+				</h1>
+
+				{hasWasm && (
+					<Badge variant="secondary" asChild>
+						<Link
+							to={`/wasms/${fullWasmName}/v/${contract.wasm_version}`}
+							className={styles.badgeLink}
+						>
+							{wasmAndVersion}
+						</Link>
+					</Badge>
+				)}
+				{validation && <Badge variant="secondary">Verified Build</Badge>}
+			</div>
+			<a
+				href={`${stellarExpertUrl}/contract/${contract.contract_id}`}
+				target="_blank"
+				rel="noopener noreferrer"
+				className={styles.contractId}
+			>
+				{contract.contract_id}
+			</a>
+		</header>
+	)
+
 	return (
 		<main className={styles.main}>
-			<header className={styles.header}>
-				<div className={styles.titleRow}>
-					<h1 className={styles.title}>
-						<IconContract />
-						{fullName}
-					</h1>
-
-					{hasWasm && (
-						<Badge variant="secondary" asChild>
-							<Link
-								to={`/wasms/${fullWasmName}/v/${contract.wasm_version}`}
-								className={styles.badgeLink}
-							>
-								{wasmAndVersion}
-							</Link>
-						</Badge>
-					)}
-					{validation && <Badge variant="secondary">Verified Build</Badge>}
-				</div>
-				<a
-					href={`${stellarExpertUrl}/contract/${contract.contract_id}`}
-					target="_blank"
-					rel="noopener noreferrer"
-					className={styles.contractId}
-				>
-					{contract.contract_id}
-				</a>
-			</header>
-
 			{subPage === "contractExplorer" ? (
 				<>
+					{header}
 					<Link to={`/contracts/${fullName}`} className={styles.backLink}>
 						← Contract overview
 					</Link>
@@ -108,7 +111,10 @@ export default function ContractOverview({ loaderData }: Route.ComponentProps) {
 				</>
 			) : (
 				<div className={styles.layout}>
-					<Outlet context={loaderData} />
+					<div className={styles.content}>
+						{header}
+						<Outlet context={loaderData} />
+					</div>
 
 					<aside className={styles.sidebar}>
 						{network === "testnet" && (
