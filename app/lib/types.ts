@@ -110,13 +110,16 @@ export interface Contract {
 	is_stellar_asset_contract: boolean
 }
 
-interface ContractVersion {
+export interface ContractVersion {
 	wasm_hash: string | null
 	wasm_name: string | null
 	wasm_version: string | null
 	wasm_channel: string | null
 	version_index: number
 	kind: string
+	transaction_hash: string
+	ledger_sequence: number
+	created_at: string
 }
 
 // Stellar Expert's per-contract "verified build" attestation, fetched and
@@ -140,6 +143,25 @@ export interface ContractDetail extends Contract {
 	created_at: string
 	versions: ContractVersion[]
 	verified: ContractValidation | null
+}
+
+export type ContractOutletContext = {
+	contract: ContractDetail
+	name: string
+	fullName: string // name prefixed with channel, if it exists
+	channel?: string
+}
+
+export function isContractOutletContext(
+	data: unknown,
+): data is ContractOutletContext {
+	return (
+		typeof data === "object" &&
+		data !== null &&
+		"contract" in data &&
+		"fullName" in data &&
+		typeof data.fullName === "string"
+	)
 }
 
 // ── Accounts ──────────────────────────────────────────

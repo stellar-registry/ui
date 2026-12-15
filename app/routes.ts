@@ -9,9 +9,17 @@ export default [
 	index("routes/home.tsx"),
 	...prefix("contracts", [
 		index("routes/contracts.tsx"),
-		route(":channel?/:name", "routes/contractDetails.tsx", {
-			id: "contract",
-		}),
+		route(
+			":channel?/:name",
+			"routes/contractOverview.tsx",
+			{ id: "contract" },
+			[
+				index("routes/contractDetails.tsx", { id: "contractDetails" }),
+				route("versions", "routes/contractVersions.tsx", {
+					id: "contractVersions",
+				}),
+			],
+		),
 	]),
 	...prefix("wasms", [
 		index("routes/wasms.tsx"),
