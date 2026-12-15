@@ -74,6 +74,8 @@
 .sidebar {
 	position: sticky;
 	top: 1rem;
+	/* Line the top up with the title icon rather than the h1's line box. */
+	margin-top: 0.625rem;
 }
 
 /* ── Contract explorer / usage sections ────────────── */
