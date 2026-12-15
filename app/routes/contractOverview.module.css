@@ -7,11 +7,33 @@
 
 /* ── Title row ──────────────────────────────────────── */
 
+.header {
+	margin-bottom: 2rem;
+}
+
 .titleRow {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: baseline;
 	gap: 1rem;
-	margin-bottom: 2rem;
+}
+
+.badgeLink {
+	text-decoration: none;
+}
+
+.badgeLink:hover {
+	text-decoration: underline;
+}
+
+.contractId {
+	display: inline-block;
+	max-width: 100%;
+	margin-top: 0.5rem;
+	font-family: monospace;
+	font-size: 0.875rem;
+	color: var(--color-muted-foreground);
+	overflow-wrap: anywhere;
 }
 
 .title {
