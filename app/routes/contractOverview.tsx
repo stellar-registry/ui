@@ -1,4 +1,10 @@
-import { data, isRouteErrorResponse, Outlet, useMatches } from "react-router"
+import {
+	data,
+	isRouteErrorResponse,
+	Link,
+	Outlet,
+	useMatches,
+} from "react-router"
 import { type Route } from "./+types/contractOverview"
 import styles from "./contractOverview.module.css"
 import { Badge } from "~/components/badge"
@@ -75,61 +81,71 @@ export default function ContractOverview({ loaderData }: Route.ComponentProps) {
 				{validation && <Badge variant="secondary">Verified Build</Badge>}
 			</div>
 
-			<div className={styles.layout}>
-				<Outlet context={loaderData} />
+			{subPage === "contractExplorer" ? (
+				<>
+					<Link to={`/contracts/${fullName}`} className={styles.backLink}>
+						← Contract overview
+					</Link>
+					<Outlet context={loaderData} />
+				</>
+			) : (
+				<div className={styles.layout}>
+					<Outlet context={loaderData} />
 
-				<aside className={styles.sidebar}>
-					{network === "testnet" && (
-						<SidebarAlert
-							href="https://stellar.rgstry.xyz"
-							linkText="Switch to Mainnet →"
-						>
-							Testnet data — this contract may not exist on mainnet.
-						</SidebarAlert>
-					)}
-					<SidebarPanel>
-						{subPage && (
-							<SidebarLink href={`/contracts/${fullName}`}>
-								Contract Overview
-							</SidebarLink>
+					<aside className={styles.sidebar}>
+						{network === "testnet" && (
+							<SidebarAlert
+								href="https://stellar.rgstry.xyz"
+								linkText="Switch to Mainnet →"
+							>
+								Testnet data — this contract may not exist on mainnet.
+							</SidebarAlert>
 						)}
-						{subPage !== "contractVersions" && contract.versions.length > 0 && (
-							<SidebarLink href={`/contracts/${fullName}/versions`}>
-								All Versions
-							</SidebarLink>
-						)}
-						{subPage !== "contractExplorer" && hasWasm && (
-							<SidebarLink href={`/contracts/${fullName}/explore`}>
-								Explore Contract
-							</SidebarLink>
-						)}
-						<SidebarLink
-							href={`${stellarExpertUrl}/contract/${contract.contract_id}`}
-							external
-						>
-							View on Stellar Expert
-						</SidebarLink>
-						{verifiedSourceUrl && (
-							<SidebarLink href={verifiedSourceUrl} external>
-								View Verified Source
-							</SidebarLink>
-						)}
-						{hasWasm && (
-							<SidebarLink href={`/wasms/${fullWasmName}`}>
-								View Wasm
-							</SidebarLink>
-						)}
-						{contract.deployer && (
+						<SidebarPanel>
+							{subPage && (
+								<SidebarLink href={`/contracts/${fullName}`}>
+									Contract Overview
+								</SidebarLink>
+							)}
+							{subPage !== "contractVersions" &&
+								contract.versions.length > 0 && (
+									<SidebarLink href={`/contracts/${fullName}/versions`}>
+										All Versions
+									</SidebarLink>
+								)}
+							{subPage !== "contractExplorer" && hasWasm && (
+								<SidebarLink href={`/contracts/${fullName}/explore`}>
+									Explore Contract
+								</SidebarLink>
+							)}
 							<SidebarLink
-								href={`${stellarExpertUrl}/account/${contract.deployer}`}
+								href={`${stellarExpertUrl}/contract/${contract.contract_id}`}
 								external
 							>
-								View Deployer
+								View on Stellar Expert
 							</SidebarLink>
-						)}
-					</SidebarPanel>
-				</aside>
-			</div>
+							{verifiedSourceUrl && (
+								<SidebarLink href={verifiedSourceUrl} external>
+									View Verified Source
+								</SidebarLink>
+							)}
+							{hasWasm && (
+								<SidebarLink href={`/wasms/${fullWasmName}`}>
+									View Wasm
+								</SidebarLink>
+							)}
+							{contract.deployer && (
+								<SidebarLink
+									href={`${stellarExpertUrl}/account/${contract.deployer}`}
+									external
+								>
+									View Deployer
+								</SidebarLink>
+							)}
+						</SidebarPanel>
+					</aside>
+				</div>
+			)}
 
 			{subPage !== "contractExplorer" && (
 				<>
