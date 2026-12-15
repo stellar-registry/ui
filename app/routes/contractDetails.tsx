@@ -9,7 +9,8 @@ import { prefixName } from "~/lib/util"
 import { useRootData } from "~/root"
 
 export default function ContractDetails() {
-	const { contract } = useOutletContext<ContractOutletContext>()
+	const { contract, fullName } = useOutletContext<ContractOutletContext>()
+	const initialVersion = contract.versions[0]
 	const { stellarExpertUrl } = useRootData()
 
 	const hasWasm = !!contract.wasm_name
@@ -45,20 +46,17 @@ export default function ContractDetails() {
 				</DetailField>
 			)}
 
-			<DetailField label="Deployed">
-				{new Date(contract.created_at).toLocaleString()}
-			</DetailField>
-
-			<DetailField label="Ledger">
-				{contract.ledger_sequence.toLocaleString()}
-			</DetailField>
-
 			<DetailField
-				label="Transaction"
-				href={`${stellarExpertUrl}/tx/${contract.transaction_hash}`}
-				external
+				label="Deployed"
+				href={
+					initialVersion
+						? `/contracts/${fullName}/versions#v${initialVersion.version_index}`
+						: undefined
+				}
 			>
-				{contract.transaction_hash}
+				{new Date(
+					initialVersion?.created_at ?? contract.created_at,
+				).toLocaleString()}
 			</DetailField>
 		</DetailFields>
 	)

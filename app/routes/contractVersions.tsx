@@ -48,7 +48,7 @@ function VersionRow({
 		: undefined
 
 	return (
-		<div className={styles.row}>
+		<div id={`v${version.version_index}`} className={styles.row}>
 			<div className={styles.rowMain}>
 				{wasmName ? (
 					<Link
