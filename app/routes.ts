@@ -18,6 +18,9 @@ export default [
 				route("versions", "routes/contractVersions.tsx", {
 					id: "contractVersions",
 				}),
+				route("explorer", "routes/contractExplorer.tsx", {
+					id: "contractExplorer",
+				}),
 			],
 		),
 	]),

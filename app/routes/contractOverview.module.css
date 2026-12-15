@@ -37,6 +37,12 @@
 	}
 }
 
+.backLink {
+	display: inline-block;
+	margin-bottom: 1.5rem;
+	font-size: 0.875rem;
+}
+
 /* ── Sidebar (right column) ─────────────────────────── */
 
 .sidebar {
