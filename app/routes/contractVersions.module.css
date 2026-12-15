@@ -17,11 +17,6 @@
 	margin-bottom: 0.25rem;
 }
 
-.rowIndex {
-	font-family: monospace;
-	color: var(--color-muted-foreground);
-}
-
 .rowWasm,
 .rowUnpublished {
 	font-size: 1rem;

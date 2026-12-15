@@ -50,7 +50,6 @@ function VersionRow({
 	return (
 		<div className={styles.row}>
 			<div className={styles.rowMain}>
-				<span className={styles.rowIndex}>{version.version_index}</span>
 				{wasmName ? (
 					<Link
 						to={`/wasms/${wasmName}/v/${version.wasm_version}`}
