@@ -1,5 +1,5 @@
 import { useOutletContext } from "react-router"
-import { type Route } from "./+types/contractDebugger"
+import { type Route } from "./+types/contractExplorer"
 import { ContractExplorerSection } from "~/components/contract-explorer-section"
 import { getNetwork } from "~/lib/network"
 import {
@@ -13,16 +13,16 @@ export function meta({ matches }: Route.MetaArgs) {
 	const parentData = isContractOutletContext(parent?.loaderData)
 		? parent.loaderData
 		: undefined
-	if (!parentData) return [{ title: "Debug Contract — Stellar Registry" }]
-	return [{ title: `Debug ${parentData.fullName} — Stellar Registry` }]
+	if (!parentData) return [{ title: "Explore Contract — Stellar Registry" }]
+	return [{ title: `Explore ${parentData.fullName} — Stellar Registry` }]
 }
 
-export default function ContractDebugger() {
+export default function ContractExplorer() {
 	const { contract, fullName } = useOutletContext<ContractOutletContext>()
 	const { network } = useRootData()
 
 	if (!contract.wasm_name) {
-		return <p>This contract has no published Wasm to debug.</p>
+		return <p>This contract has no published Wasm to explore.</p>
 	}
 
 	return (

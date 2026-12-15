@@ -48,7 +48,7 @@ export default function ContractOverview({ loaderData }: Route.ComponentProps) {
 	const { contract, fullName } = loaderData
 	const { network, stellarExpertUrl } = useRootData()
 	const subPage = useMatches().find(
-		(m) => m.id === "contractVersions" || m.id === "contractDebugger",
+		(m) => m.id === "contractVersions" || m.id === "contractExplorer",
 	)?.id
 	const validation = contract.verified
 
@@ -98,9 +98,9 @@ export default function ContractOverview({ loaderData }: Route.ComponentProps) {
 								All Versions
 							</SidebarLink>
 						)}
-						{subPage !== "contractDebugger" && hasWasm && (
-							<SidebarLink href={`/contracts/${fullName}/debugger`}>
-								Debug Contract
+						{subPage !== "contractExplorer" && hasWasm && (
+							<SidebarLink href={`/contracts/${fullName}/explore`}>
+								Explore Contract
 							</SidebarLink>
 						)}
 						<SidebarLink
@@ -131,7 +131,7 @@ export default function ContractOverview({ loaderData }: Route.ComponentProps) {
 				</aside>
 			</div>
 
-			{subPage !== "contractDebugger" && (
+			{subPage !== "contractExplorer" && (
 				<>
 					<UsageSection
 						description="Cross-contract calls as easy as"
