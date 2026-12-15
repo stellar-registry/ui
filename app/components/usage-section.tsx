@@ -12,6 +12,9 @@ interface UsageSectionProps {
 	}[]
 	description?: string
 	footer?: React.ReactNode
+	/** Always expanded, with no toggle; ignores the stored preference. */
+	pinnedOpen?: boolean
+	className?: string
 }
 
 const STORAGE_KEY = "registry-usage-expanded"
@@ -21,13 +24,15 @@ export function UsageSection({
 	items,
 	description,
 	footer,
+	pinnedOpen = false,
+	className,
 }: UsageSectionProps) {
 	const [expanded, setExpanded] = useState(true)
 
 	useEffect(() => {
 		const stored = localStorage.getItem(STORAGE_KEY)
-		if (stored !== null) setExpanded(stored === "true")
-	}, [])
+		if (!pinnedOpen && stored !== null) setExpanded(stored === "true")
+	}, [pinnedOpen])
 
 	function toggle() {
 		const next = !expanded
@@ -36,16 +41,18 @@ export function UsageSection({
 	}
 
 	return (
-		<section className={styles.section}>
+		<section className={`${styles.section} ${className ?? ""}`.trim()}>
 			<div className={styles.header}>
 				<h2 className={styles.heading}>Use in your contract</h2>
-				<button
-					className={styles.toggle}
-					onClick={toggle}
-					aria-expanded={expanded}
-				>
-					{expanded ? "Hide" : "Show"}
-				</button>
+				{!pinnedOpen && (
+					<button
+						className={styles.toggle}
+						onClick={toggle}
+						aria-expanded={expanded}
+					>
+						{expanded ? "Hide" : "Show"}
+					</button>
+				)}
 			</div>
 			{expanded && (
 				<div className={styles.body}>
