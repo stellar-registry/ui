@@ -114,7 +114,7 @@ export default function ContractOverview({ loaderData }: Route.ComponentProps) {
 									</SidebarLink>
 								)}
 							{subPage !== "contractExplorer" && hasWasm && (
-								<SidebarLink href={`/contracts/${fullName}/explore`}>
+								<SidebarLink href={`/contracts/${fullName}/explorer`}>
 									Explore Contract
 								</SidebarLink>
 							)}
